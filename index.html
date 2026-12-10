@@ -66,6 +66,28 @@
       </div>
     </section>
 
+    <!-- Години роботи: анімований блок під першим екраном.
+         Рядки тексту з'являються по черзі, піксельні квадрати плавно змінюють колір (лише CSS).
+         За «Зменшити рух» (prefers-reduced-motion) усе видно одразу, без анімації. -->
+    <section class="scm-hours" aria-labelledby="open-title">
+      <div class="scm-container">
+        <div class="scm-win scm-hours-win">
+          <div class="scm-win-bar" aria-hidden="true"><svg class="scm-icon scm-icon-s" data-icon="clock" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg><span class="scm-win-bar-title">OPEN.TXT</span><span class="scm-win-dots"><i></i><i></i></span></div>
+          <div class="scm-win-body scm-hours-body">
+            <div class="scm-hours-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="scm-hours-text">
+              <h2 id="open-title" class="scm-hours-line scm-hours-title"><span data-i18n="openTitle">Музей відкритий</span><span class="scm-sr">:</span></h2>
+              <p class="scm-hours-lines">
+                <span class="scm-hours-line scm-hours-days"><span data-i18n="openDays">вівторок–субота</span><span class="scm-sr">,</span></span>
+                <span class="scm-hours-line scm-hours-time">10:00–18:00<span class="scm-sr">,</span></span>
+                <span class="scm-hours-line scm-hours-free" data-i18n="openFree">вхід вільний</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Екскурсії -->
     <section id="tours" class="scm-section" aria-labelledby="tours-title">
       <div class="scm-container">
@@ -131,8 +153,8 @@
         <header class="scm-sechead">
           <span class="scm-sechead-prompt" aria-hidden="true">C:\MUSEUM&gt; dir /exhibits</span>
           <h2 id="exhibits-title" data-i18n="exhibits">Експонати</h2>
-          <p data-i18n="exhibitsCount">6 експонатів 80–90-х — від дискети 5,25″ до модема</p>
-          <p data-i18n="exhibitsIntro">Техніка 80–90-х, яку можна роздивитися зблизька. Деякі експонати ще працюють — запитайте екскурсовода.</p>
+          <p data-i18n="exhibitsCount">12 експонатів 70–90-х — від першої домашньої ігрової приставки до модема</p>
+          <p data-i18n="exhibitsIntro">Техніка 70–90-х, яку можна роздивитися зблизька. Деякі експонати ще працюють — запитайте екскурсовода.</p>
         </header>
         <div class="scm-grid-3" id="exhibits-grid" data-show-first="3">
 
@@ -216,6 +238,84 @@
               <div class="scm-exhibit-text">
                 <div class="scm-exhibit-head"><h3 class="scm-offer-title">Модем</h3><span class="scm-exhibit-year">1995</span></div>
                 <p class="scm-exhibit-caption">Вихід в інтернет через телефонну лінію. Поки Ви в мережі, додому не додзвонитися.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scm-win scm-exhibit">
+            <div class="scm-win-bar" aria-hidden="true"><svg class="scm-icon scm-icon-s" data-icon="computer" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg><span class="scm-win-bar-title">IIGS.BMP</span><span class="scm-win-dots"><i></i><i></i></span></div>
+            <div class="scm-win-body">
+              <div class="scm-exhibit-photo">
+                <img src="images/exhibits/apple-iigs.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Світло-бежевий системний блок Apple IIgs із райдужним логотипом Apple і підписом Возняка на передній панелі">
+              </div>
+              <div class="scm-exhibit-text">
+                <div class="scm-exhibit-head"><h3 class="scm-offer-title">Apple IIgs</h3><span class="scm-exhibit-year">1986</span></div>
+                <p class="scm-exhibit-caption">Останній із родини Apple II: кольорова графіка й синтезатор звуку. Перші випуски мали на корпусі підпис Стіва Возняка.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scm-win scm-exhibit">
+            <div class="scm-win-bar" aria-hidden="true"><svg class="scm-icon scm-icon-s" data-icon="computer" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg><span class="scm-win-bar-title">QTAKE100.BMP</span><span class="scm-win-dots"><i></i><i></i></span></div>
+            <div class="scm-win-body">
+              <div class="scm-exhibit-photo">
+                <img src="images/exhibits/apple-quicktake-100.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Темно-сіра цифрова камера Apple QuickTake 100, схожа на бінокль, лежить на дерев’яній підлозі">
+              </div>
+              <div class="scm-exhibit-text">
+                <div class="scm-exhibit-head"><h3 class="scm-offer-title">Apple QuickTake 100</h3><span class="scm-exhibit-year">1994</span></div>
+                <p class="scm-exhibit-caption">Одна з перших цифрових камер для дому. Вміщала лише 8 знімків — їх переносили на комп’ютер кабелем.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scm-win scm-exhibit">
+            <div class="scm-win-bar" aria-hidden="true"><svg class="scm-icon scm-icon-s" data-icon="computer" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg><span class="scm-win-bar-title">ODYSSEY.BMP</span><span class="scm-win-dots"><i></i><i></i></span></div>
+            <div class="scm-win-body">
+              <div class="scm-exhibit-photo">
+                <img src="images/exhibits/magnavox-odyssey.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Біло-чорна приставка Magnavox Odyssey з пультом, картриджем, інструкцією та кольоровою накладкою на екран">
+              </div>
+              <div class="scm-exhibit-text">
+                <div class="scm-exhibit-head"><h3 class="scm-offer-title">Magnavox Odyssey</h3><span class="scm-exhibit-year">1972</span></div>
+                <p class="scm-exhibit-caption">Перша домашня ігрова приставка. Поле гри не малювала — на екран телевізора клеїли прозорі кольорові накладки.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scm-win scm-exhibit">
+            <div class="scm-win-bar" aria-hidden="true"><svg class="scm-icon scm-icon-s" data-icon="computer" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg><span class="scm-win-bar-title">NEWTON.BMP</span><span class="scm-win-dots"><i></i><i></i></span></div>
+            <div class="scm-win-body">
+              <div class="scm-exhibit-photo">
+                <img src="images/exhibits/apple-newton-messagepad.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Чорний кишеньковий комп’ютер Apple Newton MessagePad із сірим екраном і стилусом поруч">
+              </div>
+              <div class="scm-exhibit-text">
+                <div class="scm-exhibit-head"><h3 class="scm-offer-title">Apple Newton MessagePad</h3><span class="scm-exhibit-year">1993</span></div>
+                <p class="scm-exhibit-caption">Кишеньковий комп’ютер без клавіатури: пишете стилусом просто на екрані, а він розпізнає почерк.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scm-win scm-exhibit">
+            <div class="scm-win-bar" aria-hidden="true"><svg class="scm-icon scm-icon-s" data-icon="computer" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg><span class="scm-win-bar-title">FAMICOM.BMP</span><span class="scm-win-dots"><i></i><i></i></span></div>
+            <div class="scm-win-body">
+              <div class="scm-exhibit-photo">
+                <img src="images/exhibits/nintendo-famicom.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Біло-бордова ігрова приставка Nintendo Family Computer з двома джойстиками в бічних тримачах">
+              </div>
+              <div class="scm-exhibit-text">
+                <div class="scm-exhibit-head"><h3 class="scm-offer-title">Nintendo Family Computer</h3><span class="scm-exhibit-year">1983</span></div>
+                <p class="scm-exhibit-caption">Японська приставка, яку в Європі та США знали як NES. Ігри — на картриджах, джойстики приєднані до корпусу.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="scm-win scm-exhibit">
+            <div class="scm-win-bar" aria-hidden="true"><svg class="scm-icon scm-icon-s" data-icon="computer" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg><span class="scm-win-bar-title">T1100.BMP</span><span class="scm-win-dots"><i></i><i></i></span></div>
+            <div class="scm-win-body">
+              <div class="scm-exhibit-photo">
+                <img src="images/exhibits/toshiba-t1100.jpg" width="640" height="640" loading="lazy" decoding="async" alt="Бежевий ноутбук Toshiba T1100 з відкритим зеленуватим екраном на дерев’яному столі">
+              </div>
+              <div class="scm-exhibit-text">
+                <div class="scm-exhibit-head"><h3 class="scm-offer-title">Toshiba T1100</h3><span class="scm-exhibit-year">1985</span></div>
+                <p class="scm-exhibit-caption">Один із перших ноутбуків, сумісних з IBM PC: працював від акумулятора й мав дисковод 3,5″.</p>
               </div>
             </div>
           </article>
@@ -359,7 +459,7 @@
                   <div>
                     <span class="scm-contacts-ico" aria-hidden="true"><svg class="scm-icon" data-icon="clock" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg></span>
                     <dt data-i18n="hours">Години роботи</dt>
-                    <dd><div>Вівторок–неділя: 10:00–18:00</div><div>Понеділок: вихідний</div></dd>
+                    <dd><div>Вівторок–субота: 10:00–18:00</div><div>Неділя й понеділок: вихідні</div></dd>
                   </div>
                   <div>
                     <span class="scm-contacts-ico" aria-hidden="true"><svg class="scm-icon" data-icon="phone" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg></span>
@@ -387,7 +487,7 @@
       <div class="scm-footer-contacts">
         <span>[Адреса музею — уточнюється]</span>
         <a class="scm-link" href="tel:+380000000000">+380 00 000 00 00</a>
-        <span>Вт–Нд 10:00–18:00</span>
+        <span>Вт–Сб 10:00–18:00</span>
       </div>
       <div class="scm-lang" role="group" aria-label="Мова сайту" data-i18n-aria="language">
         <button type="button" data-lang="ua" lang="uk" aria-pressed="true" aria-label="Українська"><svg class="scm-icon scm-icon-s" data-icon="check" viewBox="0 0 12 12" aria-hidden="true" focusable="false"></svg>UA</button>

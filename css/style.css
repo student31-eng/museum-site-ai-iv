@@ -263,6 +263,53 @@ body {
 .scm-hero-go { margin: var(--space-3) 0 0; font-size: 18px; line-height: 24px; font-weight: 600; color: var(--text-primary); }
 .scm-hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); max-width: 840px; margin-top: var(--space-3); }
 
+/* ---------- Блок «Музей відкритий» (під першим екраном) ----------
+   Рядки тексту з'являються по черзі; квадрати 4×4 плавно переходять між двома
+   кольорами палітри. Усе в CSS, лише кольори з токенів, без різких спалахів:
+   один перехід триває 1,6 с, уся анімація закінчується до 5 с і далі не повторюється.
+   До появи блоку на екрані JS тримає анімацію на паузі (клас .scm-in її запускає). */
+.scm-hours { background: var(--blue-tint-100); color: var(--text-primary); padding: var(--space-7) 0; }
+.scm-hours-body { flex-direction: row; align-items: center; gap: var(--space-6); padding: var(--space-5) var(--space-6); }
+.scm-hours-pixels { display: grid; grid-template-columns: repeat(4, 20px); grid-auto-rows: 20px; gap: var(--space-1); flex: none; }
+.scm-hours-pixels i {
+  display: block; background: var(--px);
+  animation: scm-pixel 1.6s ease-in-out calc(.3s + var(--d, 0s)) 2 alternate both;
+}
+/* Базовий колір (--px) і колір, до якого квадрат «дихає» (--px2). */
+.scm-hours-pixels i:nth-child(1), .scm-hours-pixels i:nth-child(6), .scm-hours-pixels i:nth-child(11), .scm-hours-pixels i:nth-child(16) { --px: var(--brand-primary); --px2: var(--blue-tint-200); }
+.scm-hours-pixels i:nth-child(2), .scm-hours-pixels i:nth-child(5), .scm-hours-pixels i:nth-child(12), .scm-hours-pixels i:nth-child(15) { --px: var(--blue-tint-300); --px2: var(--brand-secondary); }
+.scm-hours-pixels i:nth-child(3), .scm-hours-pixels i:nth-child(8), .scm-hours-pixels i:nth-child(9), .scm-hours-pixels i:nth-child(14) { --px: var(--blue-tint-200); --px2: var(--brand-primary); }
+.scm-hours-pixels i:nth-child(4), .scm-hours-pixels i:nth-child(7), .scm-hours-pixels i:nth-child(10), .scm-hours-pixels i:nth-child(13) { --px: var(--brand-secondary); --px2: var(--blue-tint-300); }
+/* Хвиля по діагоналі: що далі від верхнього лівого кута, то пізніше. */
+.scm-hours-pixels i:nth-child(2), .scm-hours-pixels i:nth-child(5) { --d: .12s; }
+.scm-hours-pixels i:nth-child(3), .scm-hours-pixels i:nth-child(6), .scm-hours-pixels i:nth-child(9) { --d: .24s; }
+.scm-hours-pixels i:nth-child(4), .scm-hours-pixels i:nth-child(7), .scm-hours-pixels i:nth-child(10), .scm-hours-pixels i:nth-child(13) { --d: .36s; }
+.scm-hours-pixels i:nth-child(8), .scm-hours-pixels i:nth-child(11), .scm-hours-pixels i:nth-child(14) { --d: .48s; }
+.scm-hours-pixels i:nth-child(12), .scm-hours-pixels i:nth-child(15) { --d: .6s; }
+.scm-hours-pixels i:nth-child(16) { --d: .72s; }
+@keyframes scm-pixel { from { background-color: var(--px); } to { background-color: var(--px2); } }
+
+.scm-hours-text { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.scm-hours-lines { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.scm-hours-line { display: block; animation: scm-line-in .5s ease-out var(--d, 0s) both; }
+.scm-hours-title { --d: .1s; margin: 0; font-family: var(--font-pixel); font-size: 48px; line-height: 52px; font-weight: 600; letter-spacing: .02em; }
+.scm-hours-days { --d: .45s; font-size: 22px; line-height: 28px; font-weight: 600; }
+.scm-hours-time { --d: .8s; font-family: var(--font-mono); font-size: 32px; line-height: 36px; font-weight: 600; }
+.scm-hours-free {
+  --d: 1.15s; width: fit-content; padding: 0 var(--space-2);
+  font-family: var(--font-mono); font-size: 18px; line-height: 28px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--button); color: var(--button-text);
+}
+@keyframes scm-line-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.scm-js .scm-hours:not(.scm-in) .scm-hours-line,
+.scm-js .scm-hours:not(.scm-in) .scm-hours-pixels i { animation-play-state: paused; }
+
+/* «Зменшити рух»: жодної анімації, текст і квадрати видно одразу в кінцевому стані. */
+@media (prefers-reduced-motion: reduce) {
+  .scm-hours-line, .scm-hours-pixels i { animation: none; }
+}
+
 /* ---------- Контакти ---------- */
 .scm-contacts { display: grid; grid-template-columns: 1fr; gap: var(--space-5); }
 .scm-contacts-list { margin: 0; display: flex; flex-direction: column; gap: var(--space-4); }
@@ -393,6 +440,11 @@ body {
   .scm-hero h1 { font-size: 52px; line-height: 56px; }
   .scm-hero-slogan { font-size: 20px; line-height: 30px; }
   .scm-hero::before { display: none; }
+  .scm-hours { padding: var(--space-6) 0; }
+  .scm-hours-body { flex-direction: column; align-items: flex-start; gap: var(--space-4); padding: var(--space-4); }
+  .scm-hours-pixels { grid-template-columns: repeat(4, 14px); grid-auto-rows: 14px; }
+  .scm-hours-title { font-size: 36px; line-height: 40px; }
+  .scm-hours-time { font-size: 28px; line-height: 32px; }
   .scm-page-hero .scm-hero-in { padding-top: var(--space-7); padding-bottom: var(--space-7); }
   .scm-page-hero h1 { font-size: 40px; line-height: 44px; }
   .scm-prose h2 { font-size: 32px; line-height: 36px; }

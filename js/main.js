@@ -45,6 +45,22 @@
   }
   document.querySelectorAll('svg[data-icon]').forEach(function (svg) { drawIcon(svg); });
 
+  /* ---------- Блок «Музей відкритий» ----------
+     Сама анімація — у CSS. Тут лише запускаємо її, коли блок з'явиться на екрані,
+     щоб вона не програлася непомітно, поки відвідувач дивиться на перший екран.
+     Без JS або без IntersectionObserver анімація просто йде одразу після завантаження. */
+  var hours = document.querySelector('.scm-hours');
+  if (hours && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('scm-js');
+    var hoursObserver = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) {
+        hours.classList.add('scm-in');
+        hoursObserver.disconnect();
+      }
+    }, { threshold: 0.35 });
+    hoursObserver.observe(hours);
+  }
+
   /* ---------- Мобільне меню ---------- */
   var menuBtn = document.querySelector('.scm-menu-btn');
   var mobileNav = document.getElementById('scm-mobile-nav');
@@ -86,9 +102,10 @@
     heroUpdate: 'The site has been updated automatically',
     slogan: 'Touch the computers that started the digital world — and learn to use today’s ones with confidence.',
     heroGo: 'Where shall we start?',
+    openTitle: 'The museum is open', openDays: 'Tuesday–Saturday', openFree: 'free admission',
     toursIntro: 'We will walk you through the museum halls and show how computers have changed. Great for families and school classes alike.',
-    exhibitsCount: '6 exhibits from the 80s and 90s — from a 5.25″ floppy disk to a modem',
-    exhibitsIntro: 'Machines from the 80s and 90s that you can see up close. Some exhibits still work — ask your guide.',
+    exhibitsCount: '12 exhibits from the 70s to the 90s — from the first home video game console to a modem',
+    exhibitsIntro: 'Machines from the 70s to the 90s that you can see up close. Some exhibits still work — ask your guide.',
     showMore: 'Show more',
     coursesIntro: 'Small groups, a calm pace and no jargon. We explain things so that they work the first time.',
     bookingTitle: 'Booking and contacts',
